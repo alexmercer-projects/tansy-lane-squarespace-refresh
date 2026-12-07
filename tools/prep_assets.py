@@ -65,7 +65,7 @@ def photos():
         ("p08.jpg", (1200, 900), "subscription", (0.55, 0.45)),
         ("p04.jpg", (1200, 900), "events", (0.5, 0.5)),
         ("p00.jpg", (1200, 900), "seasonal", (0.5, 0.4)),
-        ("p07.jpg", (1600, 900), "weddings", (0.6, 0.5)),
+        ("p07.jpg", (1200, 1500), "weddings", (1.0, 0.5)),
         ("p09.jpg", (900, 1125), "dried", (0.5, 0.5)),
     ]
     for src, (w, h), name, c in jobs:

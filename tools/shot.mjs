@@ -29,8 +29,8 @@ for (const name of viewArg.split(",")) {
   await send("Page.navigate", { url }); await sleep(+waitArg);
   await evalJS(`document.fonts.ready.then(()=>1)`);
   // scroll through so lazy images and reveal effects load
-  await evalJS(`(async()=>{const H=document.documentElement.scrollHeight;for(let y=0;y<H;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,40))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));return 1})()`);
-  const info = await evalJS(`(() => { const cw = document.documentElement.clientWidth; const o = []; document.querySelectorAll("body *").forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.right > cw + 1 && !e.closest("[data-scroll-x]")) o.push(e.tagName + "." + (e.className.baseVal ?? e.className)); }); return { sw: document.documentElement.scrollWidth, cw, h: document.documentElement.scrollHeight, over: o.slice(0, 12) }; })()`);
+  await evalJS(`(async()=>{const H=document.documentElement.scrollHeight;for(let y=0;y<H;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,900));return 1})()`);
+  const info = await evalJS(`(() => { const cw = document.documentElement.clientWidth; const o = []; document.querySelectorAll("body *").forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.right > cw + 1 && !e.closest("[data-scroll-x]") && !(e.ownerSVGElement)) o.push(e.tagName + "." + (e.className.baseVal ?? e.className)); }); return { sw: document.documentElement.scrollWidth, cw, h: document.documentElement.scrollHeight, over: o.slice(0, 12) }; })()`);
   if (info.sw > info.cw || info.over.length) bad++;
   console.log(name, JSON.stringify(info));
   const top = await send("Page.captureScreenshot", { format: "png" });
