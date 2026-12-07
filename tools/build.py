@@ -203,7 +203,15 @@ def main():
     cb, ca = color_checks("before"), color_checks("after")
     kit, seo, log, months = kit_checks()
     files, zip_bytes = make_zip()
-    report = {"before": before, "after": after, "colorsBefore": cb, "colorsAfter": ca, "kit": kit,
+    code = {f: (KIT / f).read_text() for f in ["custom.css", "footer-injection.html", "url-mappings.txt", "hours-block.html"]}
+    checklist = []
+    for line in (KIT / "monthly-checklist.md").read_text().splitlines():
+        if line.startswith("## "):
+            checklist.append({"group": line[3:], "items": []})
+        elif line.startswith("- [ ] "):
+            checklist[-1]["items"].append(line[6:])
+    note = (KIT / "month-note-example.md").read_text()
+    report = {"code": code, "checklist": checklist, "note": note, "before": before, "after": after, "colorsBefore": cb, "colorsAfter": ca, "kit": kit,
               "seo": seo, "log": log, "months": months, "files": files, "zipBytes": zip_bytes}
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "report.js").write_text("window.REPORT = " + json.dumps(report, indent=1, ensure_ascii=False) + ";\n")
