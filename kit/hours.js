@@ -1,7 +1,10 @@
 /* Tansy Lane Flowers: "open today" line.
-   Paste into Settings > Advanced > Code Injection > Footer (Core plan or higher),
-   wrapped in <script> tags. Then put <span data-tl-hours></span> anywhere on the site,
-   for example in the announcement bar text through a code block, or in a page section.
+   Goes in the Footer box of the Code Injection panel (Settings > Developer Tools >
+   Code Injection; older menus say Settings > Advanced). Needs the Core plan or higher.
+   footer-injection.html is this file already wrapped in <script> tags.
+   Where the line shows up:
+   - any element with data-tl-hours, for example <span data-tl-hours></span> in a Code block
+   - the announcement bar, if its text contains [today] (type it in the bar's text field)
    Edit HOURS and SPECIAL below when the hours change. Times are 24 hour, shop time. */
 (function () {
   var TZ = "America/New_York";
@@ -71,6 +74,12 @@
     var text = message();
     var els = document.querySelectorAll("[data-tl-hours]");
     for (var i = 0; i < els.length; i++) els[i].textContent = text;
+    // Announcement bar: swap the [today] token. Check the class in your inspector if it stops working.
+    var bar = document.querySelector(".sqs-announcement-bar-dropzone");
+    if (bar && bar.textContent.indexOf("[today]") > -1) {
+      var walk = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT), n;
+      while ((n = walk.nextNode())) n.nodeValue = n.nodeValue.split("[today]").join(text);
+    }
     var today = shopNow(new Date()).day, rows = document.querySelectorAll("[data-tl-day]");
     for (var j = 0; j < rows.length; j++) {
       if (+rows[j].getAttribute("data-tl-day") === today) rows[j].setAttribute("data-today", "");
